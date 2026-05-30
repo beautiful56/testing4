@@ -1,0 +1,20 @@
+{
+  "name": "Trimivi Travel",
+  "short_name": "Trimivi",
+  "description": "Premium Luxury Travel Experiences",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0E9F6E",
+  "orientation": "portrait-primary",
+  "scope": ".",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect rx='80' width='512' height='512' fill='%230E9F6E'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='260' fill='white' font-family='sans-serif'>✈</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

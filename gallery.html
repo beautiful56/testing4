@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gallery — Trimivi Travel</title>
+  <meta name="description" content="Explore beautiful travel moments captured by Trimivi Travel's community of travelers.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='16' width='100' height='100' fill='%230E9F6E'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='55' fill='white'>✈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .page-hero{position:relative;height:40vh;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .page-hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.7),rgba(14,159,110,0.4))}
+    .page-hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:120px 24px 60px}
+    .page-hero-content h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;margin-bottom:16px}
+    .page-hero-content p{font-size:1.15rem;color:rgba(255,255,255,0.85);max-width:600px;margin:0 auto}
+    .gallery-masonry{columns:4;column-gap:16px}
+    .gallery-masonry .gallery-item{break-inside:avoid;margin-bottom:16px;border-radius:var(--radius-md);overflow:hidden;position:relative;cursor:pointer}
+    .gallery-masonry .gallery-item img{width:100%;display:block;transition:transform 0.6s ease}
+    .gallery-masonry .gallery-item:hover img{transform:scale(1.08)}
+    .gallery-masonry .gallery-item-overlay{position:absolute;inset:0;background:rgba(14,159,110,0.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--transition)}
+    .gallery-masonry .gallery-item:hover .gallery-item-overlay{opacity:1}
+    .gallery-masonry .gallery-item-overlay i{color:#fff;font-size:1.5rem;transform:scale(0.5);transition:transform 0.3s ease}
+    .gallery-masonry .gallery-item:hover .gallery-item-overlay i{transform:scale(1)}
+    @media(max-width:1024px){.gallery-masonry{columns:3}}
+    @media(max-width:768px){.gallery-masonry{columns:2}}
+    @media(max-width:480px){.gallery-masonry{columns:1}}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" role="navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo"><div class="navbar-logo-icon"><i class="fas fa-plane"></i></div><span>Trimivi</span></a>
+      <div class="navbar-menu">
+        <a href="index.html" class="navbar-link" data-i18n="nav.home">Home</a>
+        <a href="about.html" class="navbar-link" data-i18n="nav.about">About</a>
+        <a href="destinations.html" class="navbar-link" data-i18n="nav.destinations">Destinations</a>
+        <a href="tours.html" class="navbar-link" data-i18n="nav.tours">Tours</a>
+        <a href="gallery.html" class="navbar-link active" data-i18n="nav.gallery">Gallery</a>
+        <a href="index.html#contact" class="navbar-link" data-i18n="nav.contact">Contact</a>
+        <a href="faq.html" class="navbar-link" data-i18n="nav.faq">FAQ</a>
+      </div>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn"><i class="fas fa-globe"></i><span class="lang-btn-text">EN</span><i class="fas fa-chevron-down" style="font-size:0.6rem"></i></button>
+          <div class="lang-dropdown" role="menu">
+            <button class="lang-option active" data-lang="en" role="menuitem">🇺🇸 English</button>
+            <button class="lang-option" data-lang="id" role="menuitem">🇮🇩 Indonesia</button>
+            <button class="lang-option" data-lang="zh" role="menuitem">🇨🇳 中文</button>
+          </div>
+        </div>
+        <button class="dark-toggle" onclick="trimiviToggleDark()"><i class="fas fa-moon dark-toggle-icon"></i></button>
+        <a href="tours.html" class="navbar-cta navbar-cta-desktop"><i class="fas fa-calendar-check"></i><span data-i18n="nav.bookNow">Book Now</span></a>
+        <div class="hamburger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="index.html" class="mobile-menu-link" data-i18n="nav.home">Home</a>
+    <a href="about.html" class="mobile-menu-link" data-i18n="nav.about">About</a>
+    <a href="destinations.html" class="mobile-menu-link" data-i18n="nav.destinations">Destinations</a>
+    <a href="tours.html" class="mobile-menu-link" data-i18n="nav.tours">Tours</a>
+    <a href="gallery.html" class="mobile-menu-link active" data-i18n="nav.gallery">Gallery</a>
+    <a href="index.html#contact" class="mobile-menu-link" data-i18n="nav.contact">Contact</a>
+    <a href="faq.html" class="mobile-menu-link" data-i18n="nav.faq">FAQ</a>
+    <div class="mobile-menu-actions">
+      <button class="lang-btn" onclick="trimiviSetLang('en')">🇺🇸 EN</button>
+      <button class="lang-btn" onclick="trimiviSetLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="trimiviSetLang('zh')">🇨🇳 中文</button>
+      <button class="dark-toggle" onclick="trimiviToggleDark()"><i class="fas fa-moon dark-toggle-icon"></i></button>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1920&q=80" alt="Gallery">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 data-i18n="gallery.sectionTitle">Travel Moments</h1>
+      <p data-i18n="gallery.sectionSub">A glimpse into the beautiful moments captured by our travelers.</p>
+    </div>
+  </div>
+
+  <section class="section-padding">
+    <div class="container">
+      <div class="gallery-masonry" data-aos="fade-up">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&q=80" alt="Beach sunset" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali temple" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80" alt="Swiss mountains" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=600&q=80" alt="Iceland" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="Japan" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Lake view" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="Underwater" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=600&q=80" alt="Korea" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1469521669194-babb45599def?w=600&q=80" alt="New Zealand" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600&q=80" alt="Cultural experience" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1604999565976-8913ad2ddb7c?w=600&q=80" alt="Luxury resort" loading="lazy">
+          <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" role="dialog" aria-label="Image lightbox">
+    <button class="lightbox-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+    <img class="lightbox-img" src="" alt="Gallery image">
+    <button class="lightbox-nav lightbox-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <footer class="footer section-padding" style="padding-bottom:0;">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p data-i18n="footer.copyright">© 2024 Trimivi Travel. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#" data-i18n="footer.privacyPolicy">Privacy Policy</a>
+          <a href="#" data-i18n="footer.termsOfService">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

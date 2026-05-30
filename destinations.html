@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Destinations — Trimivi Travel</title>
+  <meta name="description" content="Explore our curated selection of premium travel destinations including Bali, Japan, Switzerland, Maldives, and more.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='16' width='100' height='100' fill='%230E9F6E'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='55' fill='white'>✈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .page-hero{position:relative;height:50vh;min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .page-hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.7),rgba(14,159,110,0.4))}
+    .page-hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:120px 24px 60px}
+    .page-hero-content h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;margin-bottom:16px}
+    .page-hero-content p{font-size:1.15rem;color:rgba(255,255,255,0.85);max-width:600px;margin:0 auto}
+    .dest-filter{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+    .dest-filter-btn{padding:8px 20px;border-radius:var(--radius-full);font-family:var(--font-display);font-size:0.85rem;font-weight:600;color:var(--text-light);border:1px solid var(--border);background:var(--bg-white);transition:var(--transition);cursor:pointer}
+    .dest-filter-btn:hover,.dest-filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .dest-full-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .dest-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+    .dest-card.tall{grid-row:span 2;aspect-ratio:auto}
+    .dest-card.wide{grid-column:span 2;aspect-ratio:4/3}
+    .dest-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1)}
+    .dest-card:hover img{transform:scale(1.1)}
+    .dest-card-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(15,23,42,0.8) 100%);transition:var(--transition)}
+    .dest-card:hover .dest-card-overlay{background:linear-gradient(180deg,transparent 10%,rgba(14,159,110,0.7) 100%)}
+    .dest-card-content{position:absolute;bottom:0;left:0;right:0;padding:24px;color:#fff;transform:translateY(8px);transition:var(--transition-slow)}
+    .dest-card:hover .dest-card-content{transform:translateY(0)}
+    .dest-card-country{font-family:var(--font-display);font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary-light);margin-bottom:4px}
+    .dest-card-name{font-family:var(--font-heading);font-size:1.5rem;font-weight:700;margin-bottom:8px}
+    .dest-card-desc{font-size:0.85rem;color:rgba(255,255,255,0.8);margin-bottom:12px;opacity:0;transform:translateY(8px);transition:var(--transition-slow)}
+    .dest-card:hover .dest-card-desc{opacity:1;transform:translateY(0)}
+    .dest-card-meta{display:flex;align-items:center;gap:16px;font-size:0.8rem;color:rgba(255,255,255,0.7)}
+    .dest-card-meta i{margin-right:4px;color:var(--accent)}
+    .dest-card-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:var(--radius-full);color:#fff;font-family:var(--font-display);font-size:0.8rem;font-weight:600;opacity:0;transform:translateY(8px);transition:var(--transition-slow)}
+    .dest-card:hover .dest-card-btn{opacity:1;transform:translateY(0)}
+    .dest-card-btn:hover{background:var(--primary)}
+    @media(max-width:1024px){.dest-full-grid{grid-template-columns:repeat(3,1fr)}.dest-card.tall{grid-row:span 1;aspect-ratio:3/4}.dest-card.wide{grid-column:span 1;aspect-ratio:3/4}}
+    @media(max-width:768px){.dest-full-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.dest-full-grid{grid-template-columns:1fr}.dest-card{aspect-ratio:4/3}}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" role="navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo"><div class="navbar-logo-icon"><i class="fas fa-plane"></i></div><span>Trimivi</span></a>
+      <div class="navbar-menu">
+        <a href="index.html" class="navbar-link" data-i18n="nav.home">Home</a>
+        <a href="about.html" class="navbar-link" data-i18n="nav.about">About</a>
+        <a href="destinations.html" class="navbar-link active" data-i18n="nav.destinations">Destinations</a>
+        <a href="index.html#tours" class="navbar-link" data-i18n="nav.tours">Tours</a>
+        <a href="index.html#gallery" class="navbar-link" data-i18n="nav.gallery">Gallery</a>
+        <a href="index.html#contact" class="navbar-link" data-i18n="nav.contact">Contact</a>
+        <a href="faq.html" class="navbar-link" data-i18n="nav.faq">FAQ</a>
+      </div>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn"><i class="fas fa-globe"></i><span class="lang-btn-text">EN</span><i class="fas fa-chevron-down" style="font-size:0.6rem"></i></button>
+          <div class="lang-dropdown" role="menu">
+            <button class="lang-option active" data-lang="en" role="menuitem">🇺🇸 English</button>
+            <button class="lang-option" data-lang="id" role="menuitem">🇮🇩 Indonesia</button>
+            <button class="lang-option" data-lang="zh" role="menuitem">🇨🇳 中文</button>
+          </div>
+        </div>
+        <button class="dark-toggle" onclick="trimiviToggleDark()"><i class="fas fa-moon dark-toggle-icon"></i></button>
+        <a href="index.html#tours" class="navbar-cta navbar-cta-desktop"><i class="fas fa-calendar-check"></i><span data-i18n="nav.bookNow">Book Now</span></a>
+        <div class="hamburger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="index.html" class="mobile-menu-link" data-i18n="nav.home">Home</a>
+    <a href="about.html" class="mobile-menu-link" data-i18n="nav.about">About</a>
+    <a href="destinations.html" class="mobile-menu-link active" data-i18n="nav.destinations">Destinations</a>
+    <a href="index.html#tours" class="mobile-menu-link" data-i18n="nav.tours">Tours</a>
+    <a href="index.html#contact" class="mobile-menu-link" data-i18n="nav.contact">Contact</a>
+    <a href="faq.html" class="mobile-menu-link" data-i18n="nav.faq">FAQ</a>
+    <div class="mobile-menu-actions">
+      <button class="lang-btn" onclick="trimiviSetLang('en')">🇺🇸 EN</button>
+      <button class="lang-btn" onclick="trimiviSetLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="trimiviSetLang('zh')">🇨🇳 中文</button>
+      <button class="dark-toggle" onclick="trimiviToggleDark()"><i class="fas fa-moon dark-toggle-icon"></i></button>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80" alt="Destinations">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 data-i18n="destinations.sectionTitle">Popular Destinations</h1>
+      <p data-i18n="destinations.sectionSub">Discover breathtaking destinations curated by our travel experts for unforgettable experiences.</p>
+    </div>
+  </div>
+
+  <section class="section-padding">
+    <div class="container">
+      <div class="dest-filter" data-aos="fade-up">
+        <button class="dest-filter-btn active">All</button>
+        <button class="dest-filter-btn">Asia</button>
+        <button class="dest-filter-btn">Europe</button>
+        <button class="dest-filter-btn">Oceania</button>
+        <button class="dest-filter-btn">Islands</button>
+      </div>
+
+      <div class="dest-full-grid">
+        <div class="dest-card tall" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.baliCountry">Indonesia</div>
+            <h3 class="dest-card-name" data-i18n="destinations.bali">Bali</h3>
+            <p class="dest-card-desc" data-i18n="destinations.baliDesc">Tropical paradise with stunning temples and rice terraces.</p>
+            <div class="dest-card-meta"><span><i class="fas fa-clock"></i> 5-7 Days</span><span><i class="fas fa-star"></i> 4.9</span></div>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dest-card" data-aos="fade-up" data-aos-delay="150">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80" alt="Japan" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.japanCountry">East Asia</div>
+            <h3 class="dest-card-name" data-i18n="destinations.japan">Japan</h3>
+            <p class="dest-card-desc" data-i18n="destinations.japanDesc">Ancient traditions meet futuristic cities and cherry blossoms.</p>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dest-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80" alt="Switzerland" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.switzerlandCountry">Europe</div>
+            <h3 class="dest-card-name" data-i18n="destinations.switzerland">Switzerland</h3>
+            <p class="dest-card-desc" data-i18n="destinations.switzerlandDesc">Majestic alps, pristine lakes, and charming villages.</p>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dest-card" data-aos="fade-up" data-aos-delay="250">
+          <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=800&q=80" alt="Korea" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.koreaCountry">East Asia</div>
+            <h3 class="dest-card-name" data-i18n="destinations.korea">South Korea</h3>
+            <p class="dest-card-desc" data-i18n="destinations.koreaDesc">Vibrant culture, K-drama filming spots, and delicious cuisine.</p>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dest-card wide" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80" alt="Maldives" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.maldivesCountry">Indian Ocean</div>
+            <h3 class="dest-card-name" data-i18n="destinations.maldives">Maldives</h3>
+            <p class="dest-card-desc" data-i18n="destinations.maldivesDesc">Crystal clear waters and luxury overwater villas.</p>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dest-card" data-aos="fade-up" data-aos-delay="350">
+          <img src="https://images.unsplash.com/photo-1469521669194-babb45599def?w=800&q=80" alt="New Zealand" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.newzealandCountry">Oceania</div>
+            <h3 class="dest-card-name" data-i18n="destinations.newzealand">New Zealand</h3>
+            <p class="dest-card-desc" data-i18n="destinations.newzealandDesc">Dramatic landscapes from mountains to fjords.</p>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dest-card" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=800&q=80" alt="Iceland" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.icelandCountry">Europe</div>
+            <h3 class="dest-card-name" data-i18n="destinations.iceland">Iceland</h3>
+            <p class="dest-card-desc" data-i18n="destinations.icelandDesc">Northern lights, geysers, and volcanic landscapes.</p>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="dest-card" data-aos="fade-up" data-aos-delay="450">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80" alt="Raja Ampat" loading="lazy">
+          <div class="dest-card-overlay"></div>
+          <div class="dest-card-content">
+            <div class="dest-card-country" data-i18n="destinations.rajaAmpatCountry">Indonesia</div>
+            <h3 class="dest-card-name" data-i18n="destinations.rajaAmpat">Raja Ampat</h3>
+            <p class="dest-card-desc" data-i18n="destinations.rajaAmpatDesc">World's best diving spots with pristine coral reefs.</p>
+            <a href="#" class="dest-card-btn"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer section-padding" style="padding-bottom:0;">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p data-i18n="footer.copyright">© 2024 Trimivi Travel. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#" data-i18n="footer.privacyPolicy">Privacy Policy</a>
+          <a href="#" data-i18n="footer.termsOfService">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      document.querySelectorAll('.dest-filter-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          document.querySelectorAll('.dest-filter-btn').forEach(function(b){b.classList.remove('active')});
+          this.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

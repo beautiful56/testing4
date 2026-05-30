@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tour Packages — Trimivi Travel</title>
+  <meta name="description" content="Browse our curated selection of premium tour packages. From Bali honeymoons to Japan cherry blossom tours.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='16' width='100' height='100' fill='%230E9F6E'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='55' fill='white'>✈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .page-hero{position:relative;height:45vh;min-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .page-hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.7),rgba(14,159,110,0.4))}
+    .page-hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:120px 24px 60px}
+    .page-hero-content h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;margin-bottom:16px}
+    .page-hero-content p{font-size:1.15rem;color:rgba(255,255,255,0.85);max-width:600px;margin:0 auto}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" role="navigation">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo"><div class="navbar-logo-icon"><i class="fas fa-plane"></i></div><span>Trimivi</span></a>
+      <div class="navbar-menu">
+        <a href="index.html" class="navbar-link" data-i18n="nav.home">Home</a>
+        <a href="about.html" class="navbar-link" data-i18n="nav.about">About</a>
+        <a href="destinations.html" class="navbar-link" data-i18n="nav.destinations">Destinations</a>
+        <a href="tours.html" class="navbar-link active" data-i18n="nav.tours">Tours</a>
+        <a href="index.html#gallery" class="navbar-link" data-i18n="nav.gallery">Gallery</a>
+        <a href="index.html#contact" class="navbar-link" data-i18n="nav.contact">Contact</a>
+        <a href="faq.html" class="navbar-link" data-i18n="nav.faq">FAQ</a>
+      </div>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn"><i class="fas fa-globe"></i><span class="lang-btn-text">EN</span><i class="fas fa-chevron-down" style="font-size:0.6rem"></i></button>
+          <div class="lang-dropdown" role="menu">
+            <button class="lang-option active" data-lang="en" role="menuitem">🇺🇸 English</button>
+            <button class="lang-option" data-lang="id" role="menuitem">🇮🇩 Indonesia</button>
+            <button class="lang-option" data-lang="zh" role="menuitem">🇨🇳 中文</button>
+          </div>
+        </div>
+        <button class="dark-toggle" onclick="trimiviToggleDark()"><i class="fas fa-moon dark-toggle-icon"></i></button>
+        <a href="#tours" class="navbar-cta navbar-cta-desktop"><i class="fas fa-calendar-check"></i><span data-i18n="nav.bookNow">Book Now</span></a>
+        <div class="hamburger" role="button" tabindex="0"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="index.html" class="mobile-menu-link" data-i18n="nav.home">Home</a>
+    <a href="about.html" class="mobile-menu-link" data-i18n="nav.about">About</a>
+    <a href="destinations.html" class="mobile-menu-link" data-i18n="nav.destinations">Destinations</a>
+    <a href="tours.html" class="mobile-menu-link active" data-i18n="nav.tours">Tours</a>
+    <a href="index.html#contact" class="mobile-menu-link" data-i18n="nav.contact">Contact</a>
+    <a href="faq.html" class="mobile-menu-link" data-i18n="nav.faq">FAQ</a>
+    <div class="mobile-menu-actions">
+      <button class="lang-btn" onclick="trimiviSetLang('en')">🇺🇸 EN</button>
+      <button class="lang-btn" onclick="trimiviSetLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="trimiviSetLang('zh')">🇨🇳 中文</button>
+      <button class="dark-toggle" onclick="trimiviToggleDark()"><i class="fas fa-moon dark-toggle-icon"></i></button>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1920&q=80" alt="Tour Packages">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 data-i18n="tours.sectionTitle">Curated Tour Packages</h1>
+      <p data-i18n="tours.sectionSub">Handpicked luxury travel experiences designed to create memories that last a lifetime.</p>
+    </div>
+  </div>
+
+  <section class="section-padding" id="tours">
+    <div class="container">
+      <div class="tour-grid">
+        <div class="tour-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="tour-card-img">
+            <img src="https://images.unsplash.com/photo-1604999565976-8913ad2ddb7c?w=800&q=80" alt="Bali Honeymoon" loading="lazy">
+            <div class="tour-card-badge">Best Seller</div>
+            <div class="tour-card-price"><div class="tour-card-price-amount">$1,899</div><div class="tour-card-price-label" data-i18n="tours.perPerson">per person</div></div>
+          </div>
+          <div class="tour-card-body">
+            <div class="tour-card-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.package1Dur">7 Days / 6 Nights</span></div>
+            <h3 class="tour-card-title" data-i18n="tours.package1Title">Bali Honeymoon Escape</h3>
+            <p class="tour-card-desc" data-i18n="tours.package1Desc">Romantic getaway with private villas, sunset dinners, and spa experiences in paradise.</p>
+            <div class="tour-card-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.9 (128)</span></div>
+            <div class="tour-card-footer">
+              <a href="#" class="tour-card-book" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="tour-card-detail" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="tour-card-img">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80" alt="Japan Sakura" loading="lazy">
+            <div class="tour-card-badge">Popular</div>
+            <div class="tour-card-price"><div class="tour-card-price-amount">$2,499</div><div class="tour-card-price-label" data-i18n="tours.perPerson">per person</div></div>
+          </div>
+          <div class="tour-card-body">
+            <div class="tour-card-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.package2Dur">10 Days / 9 Nights</span></div>
+            <h3 class="tour-card-title" data-i18n="tours.package2Title">Japan Sakura Tour</h3>
+            <p class="tour-card-desc" data-i18n="tours.package2Desc">Experience magical cherry blossoms, ancient temples, and vibrant Tokyo city life.</p>
+            <div class="tour-card-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.8 (96)</span></div>
+            <div class="tour-card-footer">
+              <a href="#" class="tour-card-book" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="tour-card-detail" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="tour-card-img">
+            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80" alt="Swiss Alps" loading="lazy">
+            <div class="tour-card-badge">Premium</div>
+            <div class="tour-card-price"><div class="tour-card-price-amount">$3,199</div><div class="tour-card-price-label" data-i18n="tours.perPerson">per person</div></div>
+          </div>
+          <div class="tour-card-body">
+            <div class="tour-card-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.package3Dur">8 Days / 7 Nights</span></div>
+            <h3 class="tour-card-title" data-i18n="tours.package3Title">Swiss Alps Experience</h3>
+            <p class="tour-card-desc" data-i18n="tours.package3Desc">Breathtaking mountain vistas, scenic train rides, and charming Swiss villages.</p>
+            <div class="tour-card-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>4.7 (74)</span></div>
+            <div class="tour-card-footer">
+              <a href="#" class="tour-card-book" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="tour-card-detail" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="tour-card-img">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80" alt="Maldives" loading="lazy">
+            <div class="tour-card-badge">Luxury</div>
+            <div class="tour-card-price"><div class="tour-card-price-amount">$4,299</div><div class="tour-card-price-label" data-i18n="tours.perPerson">per person</div></div>
+          </div>
+          <div class="tour-card-body">
+            <div class="tour-card-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.package4Dur">6 Days / 5 Nights</span></div>
+            <h3 class="tour-card-title" data-i18n="tours.package4Title">Maldives Luxury Retreat</h3>
+            <p class="tour-card-desc" data-i18n="tours.package4Desc">Overwater villa luxury with private butler, snorkeling, and sunset cruises.</p>
+            <div class="tour-card-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>5.0 (89)</span></div>
+            <div class="tour-card-footer">
+              <a href="#" class="tour-card-book" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="tour-card-detail" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="tour-card-img">
+            <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=800&q=80" alt="Korea Winter" loading="lazy">
+            <div class="tour-card-badge">Seasonal</div>
+            <div class="tour-card-price"><div class="tour-card-price-amount">$2,199</div><div class="tour-card-price-label" data-i18n="tours.perPerson">per person</div></div>
+          </div>
+          <div class="tour-card-body">
+            <div class="tour-card-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.package5Dur">8 Days / 7 Nights</span></div>
+            <h3 class="tour-card-title" data-i18n="tours.package5Title">Korea Winter Wonderland</h3>
+            <p class="tour-card-desc" data-i18n="tours.package5Desc">Ski resorts, Korean BBQ, palace tours, and vibrant Seoul nightlife.</p>
+            <div class="tour-card-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.8 (65)</span></div>
+            <div class="tour-card-footer">
+              <a href="#" class="tour-card-book" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="tour-card-detail" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="tour-card-img">
+            <img src="https://images.unsplash.com/photo-1469521669194-babb45599def?w=800&q=80" alt="New Zealand" loading="lazy">
+            <div class="tour-card-badge">Adventure</div>
+            <div class="tour-card-price"><div class="tour-card-price-amount">$3,599</div><div class="tour-card-price-label" data-i18n="tours.perPerson">per person</div></div>
+          </div>
+          <div class="tour-card-body">
+            <div class="tour-card-dur"><i class="fas fa-calendar-alt"></i> 12 Days / 11 Nights</div>
+            <h3 class="tour-card-title">New Zealand Adventure</h3>
+            <p class="tour-card-desc">Epic road trips, glacier hikes, Hobbiton, and Maori cultural experiences across both islands.</p>
+            <div class="tour-card-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>4.9 (52)</span></div>
+            <div class="tour-card-footer">
+              <a href="#" class="tour-card-book" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="tour-card-detail" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer section-padding" style="padding-bottom:0;">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p data-i18n="footer.copyright">© 2024 Trimivi Travel. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#" data-i18n="footer.privacyPolicy">Privacy Policy</a>
+          <a href="#" data-i18n="footer.termsOfService">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

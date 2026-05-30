@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+  <title>Trimivi Travel — Premium Luxury Travel Experiences</title>
+  <meta name="description" content="Trimivi Travel - Your trusted partner for premium travel experiences. Explore Bali, Japan, Switzerland, Maldives and more.">
+  <meta name="theme-color" content="#0E9F6E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='16' width='100' height='100' fill='%230E9F6E'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='55' fill='white'>✈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">
+      <i class="fas fa-plane"></i>
+    </div>
+    <div class="loading-spinner"></div>
+    <p class="loading-text" data-i18n="loading.text">Loading your next adventure...</p>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="navbar-brand-icon"><i class="fas fa-plane"></i></div>
+        <span>Trimivi</span>
+      </a>
+      <div class="navbar-links">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Home</a>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#destinations" class="nav-link" data-i18n="nav.destinations">Destinations</a>
+        <a href="#tours" class="nav-link" data-i18n="nav.tours">Tours</a>
+        <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Gallery</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        <a href="faq.html" class="nav-link" data-i18n="nav.faq">FAQ</a>
+      </div>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langBtn"><i class="fas fa-globe"></i><span class="lang-btn-text">EN</span><i class="fas fa-chevron-down"></i></button>
+          <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-option active" data-lang="en">🇺🇸 English</button>
+            <button class="lang-option" data-lang="id">🇮🇩 Indonesia</button>
+            <button class="lang-option" data-lang="zh">🇨🇳 中文</button>
+          </div>
+        </div>
+        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        <a href="#tours" class="btn-nav-cta"><i class="fas fa-calendar-check"></i><span data-i18n="nav.bookNow">Book Now</span></a>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" class="mobile-link" data-i18n="nav.home">Home</a>
+    <a href="about.html" class="mobile-link" data-i18n="nav.about">About</a>
+    <a href="#destinations" class="mobile-link" data-i18n="nav.destinations">Destinations</a>
+    <a href="#tours" class="mobile-link" data-i18n="nav.tours">Tours</a>
+    <a href="#gallery" class="mobile-link" data-i18n="nav.gallery">Gallery</a>
+    <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    <a href="faq.html" class="mobile-link" data-i18n="nav.faq">FAQ</a>
+    <div class="mobile-actions">
+      <button class="theme-toggle" onclick="Trimivi.toggleTheme()"><i class="fas fa-moon"></i></button>
+      <button onclick="Trimivi.setLang('en')">🇺🇸 EN</button>
+      <button onclick="Trimivi.setLang('id')">🇮🇩 ID</button>
+      <button onclick="Trimivi.setLang('zh')">🇨🇳 中文</button>
+    </div>
+    <a href="#tours" class="btn-primary mobile-book" data-i18n="nav.bookNow">Book Now</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide active">
+        <img src="https://picsum.photos/id/14/1920/1080" alt="Beach destination" loading="eager">
+      </div>
+      <div class="hero-slide">
+        <img src="https://picsum.photos/id/43/1920/1080" alt="Lake travel" loading="lazy">
+      </div>
+      <div class="hero-slide">
+        <img src="https://picsum.photos/id/49/1920/1080" alt="Sunset travel" loading="lazy">
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title" data-i18n="hero.title">Explore The World With <span>Trimivi Travel</span></h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">Luxury journeys crafted for unforgettable memories.</p>
+      <div class="hero-buttons">
+        <a href="#tours" class="btn-primary"><i class="fas fa-compass"></i> <span data-i18n="hero.exploreTours">Explore Tours</span></a>
+        <a href="#contact" class="btn-secondary"><i class="fas fa-envelope"></i> <span data-i18n="hero.contactUs">Contact Us</span></a>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <button class="hero-dot active" data-slide="0"></button>
+      <button class="hero-dot" data-slide="1"></button>
+      <button class="hero-dot" data-slide="2"></button>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag"><i class="fas fa-map-marker-alt"></i> <span data-i18n="destinations.tag">Top Destinations</span></div>
+        <h2 class="section-title" data-i18n="destinations.title">Popular Destinations</h2>
+        <p class="section-desc" data-i18n="destinations.desc">Discover breathtaking destinations curated by our travel experts.</p>
+      </div>
+      <div class="dest-grid">
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#0d9488,#065f46)">
+          <img src="https://picsum.photos/id/160/800/1060" alt="Bali" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.baliCountry">Indonesia</small>
+            <h3 data-i18n="destinations.bali">Bali</h3>
+            <p data-i18n="destinations.baliDesc">Tropical paradise with stunning temples and rice terraces.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#e11d48,#9f1239)">
+          <img src="https://picsum.photos/id/152/800/1060" alt="Japan" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.japanCountry">East Asia</small>
+            <h3 data-i18n="destinations.japan">Japan</h3>
+            <p data-i18n="destinations.japanDesc">Ancient traditions meet futuristic cities and cherry blossoms.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#0284c7,#0c4a6e)">
+          <img src="https://picsum.photos/id/58/800/1060" alt="Switzerland" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.switzerlandCountry">Europe</small>
+            <h3 data-i18n="destinations.switzerland">Switzerland</h3>
+            <p data-i18n="destinations.switzerlandDesc">Majestic alps, pristine lakes, and charming villages.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#7c3aed,#4c1d95)">
+          <img src="https://picsum.photos/id/176/800/1060" alt="South Korea" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.koreaCountry">East Asia</small>
+            <h3 data-i18n="destinations.korea">South Korea</h3>
+            <p data-i18n="destinations.koreaDesc">Vibrant culture, K-drama filming spots, and delicious cuisine.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#06b6d4,#0e7490)">
+          <img src="https://picsum.photos/id/36/800/1060" alt="Maldives" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.maldivesCountry">Indian Ocean</small>
+            <h3 data-i18n="destinations.maldives">Maldives</h3>
+            <p data-i18n="destinations.maldivesDesc">Crystal clear waters and luxury overwater villas.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#16a34a,#166534)">
+          <img src="https://picsum.photos/id/100/800/1060" alt="New Zealand" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.nzCountry">Oceania</small>
+            <h3 data-i18n="destinations.nz">New Zealand</h3>
+            <p data-i18n="destinations.nzDesc">Dramatic landscapes from mountains to fjords.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#2563eb,#1e3a5f)">
+          <img src="https://picsum.photos/id/76/800/1060" alt="Iceland" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.icelandCountry">Europe</small>
+            <h3 data-i18n="destinations.iceland">Iceland</h3>
+            <p data-i18n="destinations.icelandDesc">Northern lights, geysers, and volcanic landscapes.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="dest-card" data-aos="fade-up" style="background:linear-gradient(135deg,#0891b2,#155e75)">
+          <img src="https://picsum.photos/id/65/800/1060" alt="Raja Ampat" loading="lazy">
+          <div class="dest-overlay"></div>
+          <div class="dest-info">
+            <small data-i18n="destinations.rajaAmpatCountry">Indonesia</small>
+            <h3 data-i18n="destinations.rajaAmpat">Raja Ampat</h3>
+            <p data-i18n="destinations.rajaAmpatDesc">World's best diving spots with pristine coral reefs.</p>
+            <span class="dest-link"><span data-i18n="destinations.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURS -->
+  <section class="section section-alt" id="tours">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag"><i class="fas fa-suitcase-rolling"></i> <span data-i18n="tours.tag">Featured Packages</span></div>
+        <h2 class="section-title" data-i18n="tours.title">Curated Tour Packages</h2>
+        <p class="section-desc" data-i18n="tours.desc">Handpicked luxury travel experiences for memories that last a lifetime.</p>
+      </div>
+      <div class="tour-grid">
+        <div class="tour-card" data-aos="fade-up">
+          <div class="tour-img" style="background:linear-gradient(135deg,#0d9488,#065f46)">
+            <img src="https://picsum.photos/id/160/800/550" alt="Bali Honeymoon" loading="lazy">
+            <span class="tour-badge">Best Seller</span>
+            <div class="tour-price"><strong>$1,899</strong><small data-i18n="tours.perPerson">per person</small></div>
+          </div>
+          <div class="tour-body">
+            <div class="tour-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.pkg1Dur">7 Days / 6 Nights</span></div>
+            <h3 data-i18n="tours.pkg1Title">Bali Honeymoon Escape</h3>
+            <p data-i18n="tours.pkg1Desc">Romantic getaway with private villas, sunset dinners, and spa experiences.</p>
+            <div class="tour-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>4.9 (128)</span></div>
+            <div class="tour-actions">
+              <a href="#" class="btn-primary btn-sm" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="btn-link" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="tour-card" data-aos="fade-up">
+          <div class="tour-img" style="background:linear-gradient(135deg,#e11d48,#9f1239)">
+            <img src="https://picsum.photos/id/152/800/550" alt="Japan Sakura" loading="lazy">
+            <span class="tour-badge">Popular</span>
+            <div class="tour-price"><strong>$2,499</strong><small data-i18n="tours.perPerson">per person</small></div>
+          </div>
+          <div class="tour-body">
+            <div class="tour-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.pkg2Dur">10 Days / 9 Nights</span></div>
+            <h3 data-i18n="tours.pkg2Title">Japan Sakura Tour</h3>
+            <p data-i18n="tours.pkg2Desc">Experience magical cherry blossoms, ancient temples, and vibrant Tokyo.</p>
+            <div class="tour-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>4.8 (96)</span></div>
+            <div class="tour-actions">
+              <a href="#" class="btn-primary btn-sm" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="btn-link" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="tour-card" data-aos="fade-up">
+          <div class="tour-img" style="background:linear-gradient(135deg,#0284c7,#0c4a6e)">
+            <img src="https://picsum.photos/id/58/800/550" alt="Swiss Alps" loading="lazy">
+            <span class="tour-badge">Premium</span>
+            <div class="tour-price"><strong>$3,199</strong><small data-i18n="tours.perPerson">per person</small></div>
+          </div>
+          <div class="tour-body">
+            <div class="tour-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.pkg3Dur">8 Days / 7 Nights</span></div>
+            <h3 data-i18n="tours.pkg3Title">Swiss Alps Experience</h3>
+            <p data-i18n="tours.pkg3Desc">Breathtaking mountain vistas, scenic train rides, and Swiss villages.</p>
+            <div class="tour-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.7 (74)</span></div>
+            <div class="tour-actions">
+              <a href="#" class="btn-primary btn-sm" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="btn-link" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="tour-card" data-aos="fade-up">
+          <div class="tour-img" style="background:linear-gradient(135deg,#06b6d4,#0e7490)">
+            <img src="https://picsum.photos/id/36/800/550" alt="Maldives" loading="lazy">
+            <span class="tour-badge">Luxury</span>
+            <div class="tour-price"><strong>$4,299</strong><small data-i18n="tours.perPerson">per person</small></div>
+          </div>
+          <div class="tour-body">
+            <div class="tour-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.pkg4Dur">6 Days / 5 Nights</span></div>
+            <h3 data-i18n="tours.pkg4Title">Maldives Luxury Retreat</h3>
+            <p data-i18n="tours.pkg4Desc">Overwater villa luxury with private butler and sunset cruises.</p>
+            <div class="tour-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>5.0 (89)</span></div>
+            <div class="tour-actions">
+              <a href="#" class="btn-primary btn-sm" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="btn-link" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="tour-card" data-aos="fade-up">
+          <div class="tour-img" style="background:linear-gradient(135deg,#7c3aed,#4c1d95)">
+            <img src="https://picsum.photos/id/176/800/550" alt="Korea" loading="lazy">
+            <span class="tour-badge">Seasonal</span>
+            <div class="tour-price"><strong>$2,199</strong><small data-i18n="tours.perPerson">per person</small></div>
+          </div>
+          <div class="tour-body">
+            <div class="tour-dur"><i class="fas fa-calendar-alt"></i> <span data-i18n="tours.pkg5Dur">8 Days / 7 Nights</span></div>
+            <h3 data-i18n="tours.pkg5Title">Korea Winter Wonderland</h3>
+            <p data-i18n="tours.pkg5Desc">Ski resorts, Korean BBQ, palace tours, and vibrant Seoul nightlife.</p>
+            <div class="tour-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>4.8 (65)</span></div>
+            <div class="tour-actions">
+              <a href="#" class="btn-primary btn-sm" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="btn-link" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="tour-card" data-aos="fade-up">
+          <div class="tour-img" style="background:linear-gradient(135deg,#16a34a,#166534)">
+            <img src="https://picsum.photos/id/43/800/550" alt="New Zealand" loading="lazy">
+            <span class="tour-badge">Adventure</span>
+            <div class="tour-price"><strong>$3,599</strong><small data-i18n="tours.perPerson">per person</small></div>
+          </div>
+          <div class="tour-body">
+            <div class="tour-dur"><i class="fas fa-calendar-alt"></i> 12 Days / 11 Nights</div>
+            <h3>New Zealand Adventure</h3>
+            <p>Epic road trips, glacier hikes, Hobbiton, and Maori cultural experiences.</p>
+            <div class="tour-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9 (52)</span></div>
+            <div class="tour-actions">
+              <a href="#" class="btn-primary btn-sm" data-i18n="tours.bookNow">Book Now</a>
+              <a href="#" class="btn-link" data-i18n="tours.viewDetails">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag"><i class="fas fa-gem"></i> <span data-i18n="whyUs.tag">Why Trimivi</span></div>
+        <h2 class="section-title" data-i18n="whyUs.title">Why Choose Us</h2>
+        <p class="section-desc" data-i18n="whyUs.desc">We deliver premium travel experiences with unmatched quality.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><h3 data-i18n="whyUs.r1Title">Trusted Travel Partner</h3><p data-i18n="whyUs.r1Desc">Over 10 years of excellence serving thousands of happy travelers.</p></div>
+        <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fas fa-crown"></i></div><h3 data-i18n="whyUs.r2Title">Affordable Luxury</h3><p data-i18n="whyUs.r2Desc">Premium experiences at competitive prices without compromising quality.</p></div>
+        <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fas fa-headset"></i></div><h3 data-i18n="whyUs.r3Title">24/7 Support</h3><p data-i18n="whyUs.r3Desc">Round-the-clock assistance wherever you are in the world.</p></div>
+        <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fas fa-map-marked-alt"></i></div><h3 data-i18n="whyUs.r4Title">Best Destinations</h3><p data-i18n="whyUs.r4Desc">Carefully curated destinations that deliver extraordinary experiences.</p></div>
+        <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fas fa-user-tie"></i></div><h3 data-i18n="whyUs.r5Title">Experienced Guides</h3><p data-i18n="whyUs.r5Desc">Professional local guides who bring destinations to life.</p></div>
+        <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fas fa-calendar-check"></i></div><h3 data-i18n="whyUs.r6Title">Flexible Booking</h3><p data-i18n="whyUs.r6Desc">Easy booking changes and free cancellation up to 48 hours before.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-alt" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag"><i class="fas fa-heart"></i> <span data-i18n="testimonials.tag">Testimonials</span></div>
+        <h2 class="section-title" data-i18n="testimonials.title">What Our Travelers Say</h2>
+        <p class="section-desc" data-i18n="testimonials.desc">Real stories from real travelers who chose Trimivi.</p>
+      </div>
+      <div class="swiper testimonial-swiper" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="testimonial-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p data-i18n="testimonials.t1Text">Trimivi made our Bali honeymoon absolutely magical. Every detail was perfect!</p><div class="testi-author"><img src="https://picsum.photos/id/64/100/100" alt="Sarah" loading="lazy"><div><strong data-i18n="testimonials.t1Name">Sarah Johnson</strong><small data-i18n="testimonials.t1Role">Travel Blogger</small></div></div></div></div>
+          <div class="swiper-slide"><div class="testimonial-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p data-i18n="testimonials.t2Text">The Japan tour exceeded all expectations. The guides were incredibly knowledgeable.</p><div class="testi-author"><img src="https://picsum.photos/id/91/100/100" alt="David" loading="lazy"><div><strong data-i18n="testimonials.t2Name">David Chen</strong><small data-i18n="testimonials.t2Role">Business Executive</small></div></div></div></div>
+          <div class="swiper-slide"><div class="testimonial-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p data-i18n="testimonials.t3Text">Iceland with Trimivi was a photographer's paradise. The northern lights tour was perfectly timed.</p><div class="testi-author"><img src="https://picsum.photos/id/177/100/100" alt="Maria" loading="lazy"><div><strong data-i18n="testimonials.t3Name">Maria Santos</strong><small data-i18n="testimonials.t3Role">Photographer</small></div></div></div></div>
+          <div class="swiper-slide"><div class="testimonial-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p data-i18n="testimonials.t4Text">Our family trip to Switzerland was flawlessly organized. Highly recommended!</p><div class="testi-author"><img src="https://picsum.photos/id/203/100/100" alt="Ahmad" loading="lazy"><div><strong data-i18n="testimonials.t4Name">Ahmad Rizal</strong><small data-i18n="testimonials.t4Role">Family Traveler</small></div></div></div></div>
+          <div class="swiper-slide"><div class="testimonial-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p data-i18n="testimonials.t5Text">The Maldives package was pure luxury. Everything was five-star.</p><div class="testi-author"><img src="https://picsum.photos/id/65/100/100" alt="Lisa" loading="lazy"><div><strong data-i18n="testimonials.t5Name">Lisa Wang</strong><small data-i18n="testimonials.t5Role">Luxury Traveler</small></div></div></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag"><i class="fas fa-images"></i> <span data-i18n="gallery.tag">Our Gallery</span></div>
+        <h2 class="section-title" data-i18n="gallery.title">Travel Moments</h2>
+        <p class="section-desc" data-i18n="gallery.desc">A glimpse into beautiful moments captured by our travelers.</p>
+      </div>
+      <div class="gallery-grid" data-aos="fade-up">
+        <div class="gallery-item" style="background:linear-gradient(135deg,#14b8a6,#065f46)"><img src="https://picsum.photos/id/14/900/600" alt="Gallery" loading="lazy"></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#0d9488,#115e59)"><img src="https://picsum.photos/id/160/600/400" alt="Gallery" loading="lazy"></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#0284c7,#0c4a6e)"><img src="https://picsum.photos/id/58/600/400" alt="Gallery" loading="lazy"></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#06b6d4,#0e7490)"><img src="https://picsum.photos/id/36/600/400" alt="Gallery" loading="lazy"></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#2563eb,#1e3a5f)"><img src="https://picsum.photos/id/76/900/600" alt="Gallery" loading="lazy"></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#e11d48,#9f1239)"><img src="https://picsum.photos/id/152/600/400" alt="Gallery" loading="lazy"></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#16a34a,#166534)"><img src="https://picsum.photos/id/43/600/400" alt="Gallery" loading="lazy"></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#0891b2,#155e75)"><img src="https://picsum.photos/id/65/600/400" alt="Gallery" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-num" data-counter="15000" data-suffix="+">0</div><div class="stat-label" data-i18n="stats.travelers">Happy Travelers</div></div>
+        <div class="stat-item"><div class="stat-num" data-counter="50" data-suffix="+">0</div><div class="stat-label" data-i18n="stats.destinations">Destinations</div></div>
+        <div class="stat-item"><div class="stat-num" data-counter="200" data-suffix="+">0</div><div class="stat-label" data-i18n="stats.packages">Tour Packages</div></div>
+        <div class="stat-item"><div class="stat-num" data-counter="10" data-suffix="+">0</div><div class="stat-label" data-i18n="stats.years">Years Experience</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag"><i class="fas fa-question-circle"></i> <span data-i18n="faq.tag">FAQ</span></div>
+        <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+        <p class="section-desc" data-i18n="faq.desc">Find answers to common questions about our services.</p>
+      </div>
+      <div class="faq-list" data-aos="fade-up">
+        <div class="faq-item"><button class="faq-q"><span data-i18n="faq.q1">How do I book a tour?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a1">You can book directly through our website or contact us via WhatsApp or email.</div></div></div>
+        <div class="faq-item"><button class="faq-q"><span data-i18n="faq.q2">What is included in the packages?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a2">Our packages include accommodation, transportation, guided tours, selected meals, and 24/7 support.</div></div></div>
+        <div class="faq-item"><button class="faq-q"><span data-i18n="faq.q3">Can I customize my itinerary?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a3">Absolutely! We specialize in creating custom itineraries tailored to your preferences.</div></div></div>
+        <div class="faq-item"><button class="faq-q"><span data-i18n="faq.q4">What is your cancellation policy?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a4">Free cancellation up to 48 hours before departure.</div></div></div>
+        <div class="faq-item"><button class="faq-q"><span data-i18n="faq.q5">Do you offer group discounts?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a5">Yes! Special rates for groups of 6 or more travelers.</div></div></div>
+        <div class="faq-item"><button class="faq-q"><span data-i18n="faq.q6">Is travel insurance included?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a6">Basic travel insurance is included in all our premium packages.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container text-center">
+      <div class="section-tag" style="background:rgba(255,255,255,.15);color:#fff"><i class="fas fa-paper-plane"></i> <span>Newsletter</span></div>
+      <h2 class="section-title" style="color:#fff" data-i18n="newsletter.title">Get Travel Inspiration</h2>
+      <p style="color:rgba(255,255,255,.85);max-width:500px;margin:0 auto 32px" data-i18n="newsletter.desc">Subscribe to receive exclusive deals and travel tips.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" data-i18n-placeholder="newsletter.placeholder" required>
+        <button type="submit" data-i18n="newsletter.subscribe">Subscribe Now</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-tag"><i class="fas fa-phone-alt"></i> <span data-i18n="contact.tag">Get In Touch</span></div>
+        <h2 class="section-title" data-i18n="contact.title">Start Your Journey</h2>
+        <p class="section-desc" data-i18n="contact.desc">Ready for your next adventure? Contact us today.</p>
+      </div>
+      <div class="contact-grid" data-aos="fade-up">
+        <a href="https://wa.me/6281234567890" class="contact-card"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><div><small data-i18n="contact.whatsapp">Chat on WhatsApp</small><strong>+62 812 3456 7890</strong></div></a>
+        <a href="mailto:hello@trimivi.com" class="contact-card"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><small data-i18n="contact.emailLabel">Email Us</small><strong data-i18n="contact.email">hello@trimivi.com</strong></div></a>
+        <a href="tel:+6281234567890" class="contact-card"><div class="contact-icon"><i class="fas fa-phone-alt"></i></div><div><small data-i18n="contact.phoneLabel">Call Us</small><strong>+62 812 3456 7890</strong></div></a>
+        <div class="contact-card"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><small data-i18n="contact.addressLabel">Visit Us</small><strong data-i18n="contact.address">Jl. Sunset Road No. 88, Seminyak, Bali</strong></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><div class="navbar-brand-icon"><i class="fas fa-plane"></i></div><span>Trimivi</span></div>
+          <p class="footer-desc" data-i18n="footer.desc">Trimivi Travel is your trusted partner for premium travel experiences.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+          <ul><li><a href="#home" data-i18n="nav.home">Home</a></li><li><a href="about.html" data-i18n="nav.about">About</a></li><li><a href="#destinations" data-i18n="nav.destinations">Destinations</a></li><li><a href="#tours" data-i18n="nav.tours">Tours</a></li><li><a href="#contact" data-i18n="nav.contact">Contact</a></li></ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.destinations">Destinations</h4>
+          <ul><li><a href="#" data-i18n="destinations.bali">Bali</a></li><li><a href="#" data-i18n="destinations.japan">Japan</a></li><li><a href="#" data-i18n="destinations.switzerland">Switzerland</a></li><li><a href="#" data-i18n="destinations.maldives">Maldives</a></li><li><a href="#" data-i18n="destinations.iceland">Iceland</a></li></ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.support">Support</h4>
+          <ul><li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li><li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li><li><a href="#" data-i18n="footer.terms">Terms of Service</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2024 Trimivi Travel. All rights reserved.</p>
+        <div><a href="#" data-i18n="footer.privacy">Privacy Policy</a> <a href="#" data-i18n="footer.terms">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <div class="float-wa">
+    <div class="float-wa-popup" id="waPopup">
+      <div class="float-wa-header"><h4 data-i18n="wa.greeting">Hello 👋</h4><p data-i18n="wa.message">Welcome to Trimivi Travel. How can we help?</p></div>
+      <div class="float-wa-body"><div class="float-wa-msg" data-i18n="wa.message">Welcome to Trimivi Travel. How can we help?</div></div>
+      <div class="float-wa-footer"><a href="https://wa.me/6281234567890" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> <span data-i18n="wa.startChat">Start Chat</span></a></div>
+    </div>
+    <button class="float-wa-btn" id="waBtn"><i class="fab fa-whatsapp"></i></button>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close"><i class="fas fa-times"></i></button>
+    <button class="lb-prev"><i class="fas fa-chevron-left"></i></button>
+    <img class="lb-img" src="" alt="Gallery">
+    <button class="lb-next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mob-bottom-nav">
+    <a href="#home" class="mob-nav-item active"><i class="fas fa-home"></i><span data-i18n="nav.home">Home</span></a>
+    <a href="#destinations" class="mob-nav-item"><i class="fas fa-map-marker-alt"></i><span data-i18n="nav.destinations">Destinations</span></a>
+    <a href="#tours" class="mob-nav-item"><i class="fas fa-suitcase-rolling"></i><span data-i18n="nav.tours">Tours</span></a>
+    <a href="#gallery" class="mob-nav-item"><i class="fas fa-images"></i><span data-i18n="nav.gallery">Gallery</span></a>
+    <a href="#contact" class="mob-nav-item"><i class="fas fa-headset"></i><span data-i18n="nav.contact">Contact</span></a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
